@@ -2,6 +2,7 @@ package view;
 
 import dao.ProductoDAO;
 import model.Producto;
+import org.apache.commons.lang3.StringUtils;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -119,38 +120,61 @@ public class ProductosView extends JFrame {
     }
 
     private void guardar() {
-        try {
-            String codigo = txtCodigo.getText().trim();
-            String nombre = txtNombre.getText().trim();
-            double precio = Double.parseDouble(txtPrecio.getText().trim());
-            int stock = Integer.parseInt(txtStock.getText().trim());
+    try {
 
-            if (codigo.isEmpty() || nombre.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Código y nombre son obligatorios.");
-                return;
-            }
+        String codigo = txtCodigo.getText().trim();
+        String nombre = txtNombre.getText().trim();
 
-            Producto p = new Producto();
-            p.setCodigo(codigo);
-            p.setNombre(nombre);
-            p.setPrecio(precio);
-            p.setStock(stock);
-            p.setActivo(chkActivo.isSelected());
-
-            if (txtId.getText().trim().isEmpty()) {
-                dao.insertar(p);
-                JOptionPane.showMessageDialog(this, "Producto registrado.");
-            } else {
-                p.setIdProducto(Integer.parseInt(txtId.getText().trim()));
-                dao.actualizar(p);
-                JOptionPane.showMessageDialog(this, "Producto actualizado.");
-            }
-
-            cargar();
-            limpiar();
-
-        } catch (Exception e) {
-            JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+        if (StringUtils.isBlank(codigo) || StringUtils.isBlank(nombre)) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Código y nombre son obligatorios."
+            );
+            return;
         }
+
+        double precio = Double.parseDouble(txtPrecio.getText().trim());
+        int stock = Integer.parseInt(txtStock.getText().trim());
+
+        Producto p = new Producto();
+        p.setCodigo(codigo);
+        p.setNombre(nombre);
+        p.setPrecio(precio);
+        p.setStock(stock);
+        p.setActivo(chkActivo.isSelected());
+
+        if (StringUtils.isBlank(txtId.getText())) {
+
+            dao.insertar(p);
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Producto registrado."
+            );
+
+        } else {
+
+            p.setIdProducto(
+                    Integer.parseInt(txtId.getText().trim())
+            );
+
+            dao.actualizar(p);
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Producto actualizado."
+            );
+        }
+
+        cargar();
+        limpiar();
+
+    } catch (Exception e) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Error: " + e.getMessage()
+        );
     }
+}
 }

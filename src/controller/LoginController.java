@@ -1,13 +1,21 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package controller;
 
-/**
- *
- * @author USUARIO
- */
+import dao.UsuarioDAO;
+
 public class LoginController {
-    
+
+    private UsuarioDAO usuarioDAO;
+
+    public LoginController() {
+        usuarioDAO = new UsuarioDAO();
+    }
+
+    public UsuarioDAO.LoginResult validarLogin(
+            String usuario,
+            String password) {
+
+        return usuarioDAO.login(
+                usuario,
+                password);
+    }
 }

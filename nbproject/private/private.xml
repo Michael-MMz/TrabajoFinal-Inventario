@@ -7,6 +7,15 @@
             <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/TrabajoFinal/src/view/MenuView.java</file>
             <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/TrabajoFinal/src/view/InventarioIngresoView.java</file>
             <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/TrabajoFinal/src/view/LoginView.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/TrabajoFinal/src/controller/LoginController.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/TrabajoFinal/src/controller/ProductoController.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/TrabajoFinal/src/controller/VentaController.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/TrabajoFinal/src/dao/ProductoDAO.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/TrabajoFinal/src/dao/VentaDAO.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/TrabajoFinal/src/dao/UsuarioDAO.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/TrabajoFinal/src/view/ReportesView.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/TrabajoFinal/src/view/ProductosView.java</file>
+            <file>file:/C:/Users/USUARIO/Documents/NetBeansProjects/TrabajoFinal/src/view/ClientesView.java</file>
         </group>
     </open-files>
 </project-private>
