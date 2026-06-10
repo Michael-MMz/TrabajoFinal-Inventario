@@ -9,8 +9,13 @@ import model.VentaItem;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import java.awt.*;
-import java.util.*;
+import java.awt.BorderLayout;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridLayout;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class VentasView extends JFrame {
 

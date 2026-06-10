@@ -3,11 +3,13 @@ package view;
 import dao.ProductoDAO;
 import model.Producto;
 import org.apache.commons.lang3.StringUtils;
-
+import util.LoggerUtil;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
+import util.ExcelUtil;
+import java.io.File;
 
 public class ProductosView extends JFrame {
 
@@ -29,7 +31,7 @@ public class ProductosView extends JFrame {
     private final JTable table = new JTable(model);
 
     public ProductosView() {
-        setTitle("Productos");
+        setTitle("Producto");
         setSize(920, 520);
         setLocationRelativeTo(null);
 
@@ -49,6 +51,10 @@ public class ProductosView extends JFrame {
         JButton btnGuardar = new JButton("Guardar");
         btnGuardar.addActionListener(e -> guardar());
         top.add(btnGuardar);
+        
+        JButton btnExcel = new JButton("Exportar Excel");
+btnExcel.addActionListener(e -> exportarExcel());
+top.add(btnExcel);
 
         JPanel form = new JPanel(new GridBagLayout());
         GridBagConstraints c = new GridBagConstraints();
@@ -146,6 +152,9 @@ public class ProductosView extends JFrame {
         if (StringUtils.isBlank(txtId.getText())) {
 
             dao.insertar(p);
+            LoggerUtil.LOGGER.info(
+        "Producto registrado: " + p.getNombre()
+);
 
             JOptionPane.showMessageDialog(
                     this,
@@ -159,6 +168,9 @@ public class ProductosView extends JFrame {
             );
 
             dao.actualizar(p);
+            LoggerUtil.LOGGER.info(
+        "Producto actualizado: " + p.getNombre()
+);
 
             JOptionPane.showMessageDialog(
                     this,
@@ -170,10 +182,51 @@ public class ProductosView extends JFrame {
         limpiar();
 
     } catch (Exception e) {
+        LoggerUtil.LOGGER.error(
+        "Error al guardar producto",
+        e
+);
 
         JOptionPane.showMessageDialog(
                 this,
                 "Error: " + e.getMessage()
+        );
+    }
+}
+    private void exportarExcel() {
+
+    try {
+
+        JFileChooser chooser =
+                new JFileChooser();
+
+        chooser.setSelectedFile(
+                new File("productos.xlsx")
+        );
+
+        int opcion =
+                chooser.showSaveDialog(this);
+
+        if(opcion == JFileChooser.APPROVE_OPTION){
+
+            ExcelUtil.exportarProductos(
+                    dao.listar(""),
+                    chooser.getSelectedFile()
+                            .getAbsolutePath()
+            );
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Excel generado correctamente."
+            );
+        }
+
+    } catch (Exception e) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Error al exportar: " +
+                        e.getMessage()
         );
     }
 }
