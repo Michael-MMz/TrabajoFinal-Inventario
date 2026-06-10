@@ -2,7 +2,7 @@ package view;
 
 import dao.ClienteDAO;
 import model.Cliente;
-
+import com.google.common.base.Strings;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
@@ -139,17 +139,28 @@ public class ClientesView extends JFrame {
             String nombres = txtNombres.getText().trim();
             String apellidos = txtApellidos.getText().trim();
 
-            if (dni.isEmpty() || nombres.isEmpty() || apellidos.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "DNI, nombres y apellidos son obligatorios.");
-                return;
-            }
+            if (Strings.isNullOrEmpty(dni)
+        || Strings.isNullOrEmpty(nombres)
+        || Strings.isNullOrEmpty(apellidos)) {
+
+    JOptionPane.showMessageDialog(
+            this,
+            "DNI, nombres y apellidos son obligatorios."
+    );
+    return;
+}
 
             Cliente c = new Cliente();
             c.setDni(dni);
             c.setNombres(nombres);
             c.setApellidos(apellidos);
-            c.setTelefono(txtTelefono.getText().trim());
-            c.setDireccion(txtDireccion.getText().trim());
+            c.setTelefono(
+        Strings.nullToEmpty(txtTelefono.getText()).trim()
+);
+
+c.setDireccion(
+        Strings.nullToEmpty(txtDireccion.getText()).trim()
+);
             c.setActivo(chkActivo.isSelected());
 
             if (txtId.getText().trim().isEmpty()) {
